@@ -1,15 +1,20 @@
 package com.pluralsight.custom;
 
+import com.pluralsight.order.Product;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Pizza {
+public class Pizza extends Product {
     private String crust;
     private boolean stuffedCrust;
     private List<Topping> toppings;
 
     // Constructor
-    public Pizza(String crust, boolean stuffedCrust) {
+
+    public Pizza(String size, String crust, boolean stuffedCrust) {
+        super(size);
         this.crust = crust;
         this.stuffedCrust = stuffedCrust;
         this.toppings = new ArrayList<>();
@@ -45,7 +50,8 @@ public class Pizza {
         return null;
     }
 
-    public String getPrice(){
+    @Override
+    public BigDecimal getPrice() {
         return null;
     }
 }
