@@ -1,5 +1,6 @@
 package com.pluralsight.product;
 
+import com.pluralsight.custom.Topping;
 import com.pluralsight.order.Product;
 
 import java.math.BigDecimal;
