@@ -34,15 +34,15 @@ public class Drink extends Product {
     }
 
     @Override
-    public BigDecimal getPrice(Product product) {
+    public BigDecimal getPrice(String size) {
         BigDecimal price = BigDecimal.ZERO;
         // calculate the price of the Drink
         try {
-            if (product.equals("Small")){
+            if (size.equals("Small")){
                 price = BigDecimal.valueOf(2.00);
-            } else if (product.equals("Medium")) {
+            } else if (size.equals("Medium")) {
                 price = BigDecimal.valueOf(2.50);
-            } else if (product.equals("Large")) {
+            } else if (size.equals("Large")) {
                 price = BigDecimal.valueOf(3.00);
             }
         } catch (Exception e) {

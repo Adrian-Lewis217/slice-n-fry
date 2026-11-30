@@ -20,5 +20,5 @@ public abstract class Product {
     }
 
     // Abstract Method
-    public abstract BigDecimal getPrice(Product product);
+    public abstract BigDecimal getPrice(String size);
 }

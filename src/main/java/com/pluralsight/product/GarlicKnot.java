@@ -14,7 +14,7 @@ public class GarlicKnot extends Product {
     // Methods
 
     @Override
-    public BigDecimal getPrice(Product product) {
+    public BigDecimal getPrice(String size) {
         BigDecimal price = BigDecimal.valueOf(1.50);
         return price;
     }

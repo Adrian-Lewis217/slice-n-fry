@@ -58,6 +58,8 @@ public class Pizza extends Product {
                 case "3" -> size = "Large 16";
                 default -> System.out.println("Invalid Pizza Input");
             }
+            setCrust(size);
+
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -66,22 +68,36 @@ public class Pizza extends Product {
     }
 
     @Override
-    public BigDecimal getPrice(Product product) {
+    public BigDecimal getPrice(String size) {
         BigDecimal price = BigDecimal.ZERO;
-        // calculate the price of the pizza
+        // calculate the price of the pizza size
         try {
-            if (product.equals("Personal 8")){
-                price = BigDecimal.valueOf(8.50);
-            } else if (product.equals("Medium 12")) {
-                price = BigDecimal.valueOf(12.00);
-            } else if (product.equals("Large 16")) {
-                price = BigDecimal.valueOf(16.50);
+            price = switch (size) {
+                case "Personal 8" -> BigDecimal.valueOf(8.50);
+                case "Medium 12" -> BigDecimal.valueOf(12.00);
+                case "Large 16" -> BigDecimal.valueOf(16.50);
+                default -> price;
+            };
+            // add toppings to price
+            for (Topping topping : toppings) {
+                price = price.add(new BigDecimal(String.valueOf(topping.getPrice(size))));
             }
+
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
 
         return price;
+    }
+
+    public BigDecimal getTotalPrice(String size){
+        BigDecimal totalPrice = BigDecimal.ZERO;
+
+        for (Topping topping : toppings) {
+            BigDecimal toppingPrice = topping.getPrice(size);
+            totalPrice = totalPrice.add(new BigDecimal(String.valueOf(toppingPrice)));
+        }
+        return totalPrice;
     }
 
     @Override
