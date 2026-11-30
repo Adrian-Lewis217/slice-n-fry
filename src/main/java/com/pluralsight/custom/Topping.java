@@ -12,5 +12,21 @@ public abstract class Topping {
     }
 
     // Methods
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public abstract BigDecimal getPrice(String size);
+
+    @Override
+    public String toString() {
+        return "Topping{" +
+                "name='" + name + '\'' +
+                '}';
+    }
 }
