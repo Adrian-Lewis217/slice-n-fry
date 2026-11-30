@@ -56,7 +56,7 @@ public class Pizza extends Product {
                 case "1" -> size = "Personal 8";
                 case "2" -> size = "Medium 12";
                 case "3" -> size = "Large 16";
-                default -> System.out.println("Invalid Input");
+                default -> System.out.println("Invalid Pizza Input");
             }
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
