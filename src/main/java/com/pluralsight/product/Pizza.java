@@ -66,7 +66,30 @@ public class Pizza extends Product {
     }
 
     @Override
-    public BigDecimal getPrice() {
-        return null;
+    public BigDecimal getPrice(Product product) {
+        BigDecimal price = BigDecimal.ZERO;
+        // calculate the price of the pizza
+        try {
+            if (product.equals("Personal 8")){
+                price = BigDecimal.valueOf(8.50);
+            } else if (product.equals("Medium 12")) {
+                price = BigDecimal.valueOf(12.00);
+            } else if (product.equals("Large 16")) {
+                price = BigDecimal.valueOf(16.50);
+            }
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        return price;
+    }
+
+    @Override
+    public String toString() {
+        return "Pizza{" +
+                "crust='" + crust + '\'' +
+                ", stuffedCrust=" + stuffedCrust +
+                ", toppings=" + toppings +
+                '}';
     }
 }
