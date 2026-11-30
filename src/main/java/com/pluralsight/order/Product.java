@@ -10,6 +10,15 @@ public abstract class Product {
         this.size = size;
     }
 
+    // Method
+    public String getSize() {
+        return size;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
+    }
+
     // Abstract Method
     public abstract BigDecimal getPrice();
 }

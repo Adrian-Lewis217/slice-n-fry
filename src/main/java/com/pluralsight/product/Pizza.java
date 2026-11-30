@@ -47,8 +47,22 @@ public class Pizza extends Product {
         this.toppings = toppings;
     }
 
-    public String getSize(){
-        return null;
+    public String getSize(String size){
+        // choose the size of the pizza: Personal 8, Medium 12 or Large 16
+        try {
+            size = "";
+            
+            switch (size){
+                case "1" -> size = "Personal 8";
+                case "2" -> size = "Medium 12";
+                case "3" -> size = "Large 16";
+                default -> System.out.println("Invalid Input");
+            }
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        return size;
     }
 
     @Override
