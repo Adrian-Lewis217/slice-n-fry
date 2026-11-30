@@ -24,6 +24,32 @@ public class Meat extends Topping{
 
     @Override
     public BigDecimal getPrice(String size) {
-        return null;
+        BigDecimal price = BigDecimal.ZERO;
+        // calculate the price of the meat and if extra add addition fee
+        try {
+            switch (size) {
+                case "Personal 8" -> {
+                    price = BigDecimal.valueOf(1.00);
+                    if (isExtra()) {
+                        price = BigDecimal.valueOf(1.00).add(BigDecimal.valueOf(0.50));
+                    }
+                }
+                case "Medium 12" -> {
+                    price = BigDecimal.valueOf(2.00);
+                    if (isExtra()) {
+                        price = BigDecimal.valueOf(2.00).add(BigDecimal.valueOf(1.00));
+                    }
+                }
+                case "Large 16" -> {
+                    price = BigDecimal.valueOf(3.00);
+                    if (isExtra()) {
+                        price = BigDecimal.valueOf(3.00).add(BigDecimal.valueOf(1.50));
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        return price;
     }
 }
