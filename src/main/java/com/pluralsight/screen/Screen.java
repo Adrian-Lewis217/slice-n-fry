@@ -2,6 +2,8 @@ package com.pluralsight.screen;
 
 import com.pluralsight.order.Order;
 
+import java.util.Scanner;
+
 public class Screen {
     private Order order;
     private String[] crusts;
@@ -85,7 +87,27 @@ public class Screen {
     }
 
     public void displayOrder(Order order){}
-    public void displayHomeScreen(){}
+    public void displayHomeScreen(){
+        Scanner input = new Scanner(System.in);
+
+        // while loop for the Home Screen
+        boolean running = true;
+        while (running) {
+            System.out.println("Home");
+            System.out.println("1) New Order");
+            System.out.println("0) Exit");
+            String option = input.nextLine();
+            // If 1 begin the order, else exit
+            switch (option) {
+                case "1" -> displayOrderScreen();
+                case "0" -> running = false;
+                default -> {
+                    System.out.println("Invalid Option");
+                    return;
+                }
+            }
+        }
+    }
     public void displayOrderScreen(){}
     public void checkout(){}
 }
