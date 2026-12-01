@@ -2,6 +2,7 @@ package com.pluralsight.screen;
 
 import com.pluralsight.custom.Cheese;
 import com.pluralsight.custom.Meat;
+import com.pluralsight.custom.RegularTopping;
 import com.pluralsight.order.Order;
 import com.pluralsight.product.Pizza;
 
@@ -462,13 +463,89 @@ public class Screen {
         }
     }
     public void chooseRegularTopping(String[] regularToppings){
+
+        Scanner input = new Scanner(System.in);
+        // prompt the user to choose a cheese
+        String regularTopping = "";
+        boolean extra = false;
+
+        // while loop for the Cheese
+        boolean running = true;
+
+        while (running) {
+            // Options for Cheese
+            System.out.println("Select a regularTopping");
+            System.out.println("1) Onions");
+            System.out.println("2) Mushrooms");
+            System.out.println("3) Bell Peppers");
+            System.out.println("4) Olives");
+            System.out.println("5) Tomatoes");
+            System.out.println("6) Spinach");
+            System.out.println("7) Basil");
+            System.out.println("8) Pineapple");
+            System.out.println("9) Anchovies");
+            String option = input.nextLine();
+
+            switch (option){
+                case "1" -> {
+                    regularTopping = "Onions";
+                    setRegularToppings(new String[]{regularTopping});
+                    running = false;
+                }
+                case "2" -> {
+                    regularTopping = "Mushrooms";
+                    setRegularToppings(new String[]{regularTopping});
+                    running = false;
+                }
+                case "3" -> {
+                    regularTopping = "Bell Peppers";
+                    setRegularToppings(new String[]{regularTopping});
+                    running = false;
+                }
+                case "4" -> {
+                    regularTopping = "Olives";
+                    setRegularToppings(new String[]{regularTopping});
+                    running = false;
+                }
+                case "5" -> {
+                    regularTopping = "Tomatoes";
+                    setRegularToppings(new String[]{regularTopping});
+                    running = false;
+                }
+                case "6" -> {
+                    regularTopping = "Spinach";
+                    setRegularToppings(new String[]{regularTopping});
+                    running = false;
+                }
+                case "7" -> {
+                    regularTopping = "Basil";
+                    setRegularToppings(new String[]{regularTopping});
+                    running = false;
+                }
+                case "8" -> {
+                    regularTopping = "Pineapple";
+                    setRegularToppings(new String[]{regularTopping});
+                    running = false;
+                }
+                case "9" -> {
+                    regularTopping = "Anchovies";
+                    setRegularToppings(new String[]{regularTopping});
+                    running = false;
+                }
+                default -> System.out.println("Not On The Menu");
+            }
+            RegularTopping chooseRegularTopping = new RegularTopping(regularTopping);
+        }
     }
     public void chooseSauce(String[] sauces){
+        // "Marinara","Alfredo","Pesto","BBQ","Buffalo","Olive Oil"
     }
 
     public void addDrink(){}
     // Helper Methods for addDrink()
-    public void chooseDrinkFlavor(){}
+    public void chooseDrinkFlavor(){
+        // "Cola","Lemonade","Iced Tea","Water"
+    }
 
 
 
