@@ -2,6 +2,7 @@ package com.pluralsight.screen;
 
 import com.pluralsight.order.Order;
 import com.pluralsight.order.Product;
+import com.pluralsight.product.Pizza;
 
 import java.util.Scanner;
 
@@ -142,8 +143,51 @@ public class Screen {
             }
         }
     }
-    public void addPizza(){}
+
+    public void addPizza(){
+        Scanner input = new Scanner(System.in);
+        Pizza pizza = new Pizza();
+        // while loop for the Add Pizza
+        boolean running = true;
+
+        while (running) {
+            // Starting Options for Order Screen
+            System.out.println("Add Pizza");
+            System.out.println("Selection");
+            System.out.println("1) Crust:");
+            System.out.println("2) Pizza Size:");
+            System.out.println("3) Meat:");
+            System.out.println("4) Cheese:");
+            System.out.println("5) Regular Topping:");
+            System.out.println("6) Sauce:");
+            System.out.println("7) Would you like stuffed crust?");
+            String option = input.nextLine();
+
+            switch (option) {
+                case "1" -> chooseCrust(crusts);
+                case "2" -> pizza.getSize();
+                case "3" -> chooseMeat(meats);
+                case "4" -> chooseCheese(cheeses);
+                case "5" -> chooseRegularTopping(regularToppings);
+                case "6" -> chooseSauce(sauces);
+                case "7" -> pizza.isStuffedCrust();
+                default -> System.out.println("Not On The Menu");
+            }
+        }
+    }
+    // Helper Methods for addPizza()
+    public String chooseCrust(String[] crusts){}
+    public String chooseMeat(String[] meats){}
+    public String chooseCheese(String[] cheeses){}
+    public String chooseRegularTopping(String[] regularToppings){}
+    public String chooseSauce(String[] sauces){}
+
     public void addDrink(){}
+    // Helper Methods for addDrink()
+    public void chooseDrinkFlavor(){}
+
+
+
     public void addGarlicKnot(){}
     public void checkout(){}
 }

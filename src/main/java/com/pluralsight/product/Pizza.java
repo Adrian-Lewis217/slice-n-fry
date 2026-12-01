@@ -21,6 +21,9 @@ public class Pizza extends Product {
         this.toppings = new ArrayList<>();
     }
 
+    public Pizza() {
+    }
+
     // Methods
 
     public String getCrust() {

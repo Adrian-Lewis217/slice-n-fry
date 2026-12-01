@@ -10,6 +10,9 @@ public abstract class Product {
         this.size = size;
     }
 
+    public Product() {
+    }
+
     // Method
     public String getSize() {
         return size;
