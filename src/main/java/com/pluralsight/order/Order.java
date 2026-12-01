@@ -40,4 +40,10 @@ public class Order {
         return products.isEmpty();
     }
 
+    @Override
+    public String toString() {
+        return "Order{" +
+                "products=" + products +
+                '}';
+    }
 }
