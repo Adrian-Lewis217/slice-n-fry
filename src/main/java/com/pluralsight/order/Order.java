@@ -18,6 +18,15 @@ public class Order {
     }
 
     // Methods
+
+    public List<Product> getProducts() {
+        return products;
+    }
+
+    public void setProducts(List<Product> products) {
+        this.products = products;
+    }
+
     public void addProduct(Product product){
         // add a product to the list of products
         List<Product> products = new ArrayList<>();

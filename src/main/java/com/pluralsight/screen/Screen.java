@@ -1,6 +1,7 @@
 package com.pluralsight.screen;
 
 import com.pluralsight.order.Order;
+import com.pluralsight.order.Product;
 
 import java.util.Scanner;
 
@@ -86,7 +87,9 @@ public class Screen {
         this.drinkFlavors = drinkFlavors;
     }
 
-    public void displayOrder(Order order){}
+    public void displayOrder(Order order){
+        order.getProducts();
+    }
     public void displayHomeScreen(){
         Scanner input = new Scanner(System.in);
 
@@ -108,6 +111,39 @@ public class Screen {
             }
         }
     }
-    public void displayOrderScreen(){}
+    public void displayOrderScreen(){
+        Scanner input = new Scanner(System.in);
+        // display orders made so far
+        displayOrder(order);
+
+        // while loop for the Order Screen
+        boolean running = true;
+
+        while (running) {
+            // Starting Options for Order Screen
+            System.out.println("Order");
+            System.out.println("1) Add Pizza");
+            System.out.println("2) Add Drink");
+            System.out.println("3) Add Garlic Knots");
+            System.out.println("4) Checkout");
+            System.out.println("5) Cancel Order");
+            String option = input.nextLine();
+
+            switch (option) {
+                case "1" -> addPizza();
+                case "2" -> addDrink();
+                case "3" -> addGarlicKnot();
+                case "4" -> checkout();
+                case "0" -> running = false;
+                default -> {
+                    System.out.println("Not On The Menu");
+                    return;
+                }
+            }
+        }
+    }
+    public void addPizza(){}
+    public void addDrink(){}
+    public void addGarlicKnot(){}
     public void checkout(){}
 }
