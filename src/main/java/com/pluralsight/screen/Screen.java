@@ -5,6 +5,7 @@ import com.pluralsight.custom.Meat;
 import com.pluralsight.custom.RegularTopping;
 import com.pluralsight.custom.Sauce;
 import com.pluralsight.order.Order;
+import com.pluralsight.product.Drink;
 import com.pluralsight.product.Pizza;
 
 import java.util.Arrays;
@@ -598,7 +599,81 @@ public class Screen {
 
     // Helper Methods for addDrink()
     public void chooseDrinkFlavor(){
-        // "Cola","Lemonade","Iced Tea","Water"
+        Scanner input = new Scanner(System.in);
+        // prompt the user to choose a drink flavor
+        String drinkFlavor = "";
+        String drinkSize = "";
+
+        // while loop for the drink
+        boolean running = true;
+
+        while (running) {
+            // Options for flavors
+            System.out.println("Select a drink flavor");
+            System.out.println("1) Cola");
+            System.out.println("2) Lemonade");
+            System.out.println("3) Iced Tea");
+            System.out.println("4) Water");
+            String option = input.nextLine();
+
+            switch (option){
+                case "1" -> {
+                    drinkFlavor = "Cola";
+                    setDrinkFlavors(new String[]{drinkFlavor});
+                    System.out.println("Pick a cup size");
+                    System.out.println("1) Small");
+                    System.out.println("2) Medium");
+                    System.out.println("3) Large");
+                    option = input.nextLine();
+                    switch (option) {
+                        case "1" -> drinkSize = "Small";
+                        case "2" -> drinkSize = "Medium";
+                        case "3" -> drinkSize = "Large";
+                        default -> System.out.println("Invalid Input");
+                    }
+                    running = false;
+                }
+                case "2" -> {
+                    drinkFlavor = "Lemonade";
+                    setDrinkFlavors(new String[]{drinkFlavor});
+                    option = input.nextLine();
+                    switch (option) {
+                        case "1" -> drinkSize = "Small";
+                        case "2" -> drinkSize = "Medium";
+                        case "3" -> drinkSize = "Large";
+                        default -> System.out.println("Invalid Input");
+                    }
+                    running = false;
+                }
+                case "3" -> {
+                    drinkFlavor = "Iced Tea";
+                    setDrinkFlavors(new String[]{drinkFlavor});
+                    option = input.nextLine();
+                    switch (option) {
+                        case "1" -> drinkSize = "Small";
+                        case "2" -> drinkSize = "Medium";
+                        case "3" -> drinkSize = "Large";
+                        default -> System.out.println("Invalid Input");
+                    }
+                    running = false;
+                }
+                case "4" -> {
+                    drinkFlavor = "Water";
+                    setDrinkFlavors(new String[]{drinkFlavor});
+                    option = input.nextLine();
+                    switch (option) {
+                        case "1" -> drinkSize = "Small";
+                        case "2" -> drinkSize = "Medium";
+                        case "3" -> drinkSize = "Large";
+                        default -> System.out.println("Invalid Input");
+                    }
+                    running = false;
+                }
+
+                default -> System.out.println("Not On The Menu");
+            }
+            Drink chooseDrinkFlavor = new Drink(drinkSize,drinkFlavor);
+        }
     }
 
 
