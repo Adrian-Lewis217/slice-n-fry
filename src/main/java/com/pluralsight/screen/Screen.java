@@ -1,9 +1,9 @@
 package com.pluralsight.screen;
 
 import com.pluralsight.order.Order;
-import com.pluralsight.order.Product;
 import com.pluralsight.product.Pizza;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Screen {
@@ -176,11 +176,58 @@ public class Screen {
         }
     }
     // Helper Methods for addPizza()
-    public String chooseCrust(String[] crusts){}
-    public String chooseMeat(String[] meats){}
-    public String chooseCheese(String[] cheeses){}
-    public String chooseRegularTopping(String[] regularToppings){}
-    public String chooseSauce(String[] sauces){}
+    public void chooseCrust(String[] crusts){
+        Scanner input = new Scanner(System.in);
+
+        // prompt the user to choose a crust
+        String crust = "";
+
+        // while loop for the Add Pizza
+        boolean running = true;
+
+        while (running) {
+            // Options for Crust
+            System.out.println("Select a crust");
+            System.out.println("1) Thin");
+            System.out.println("2) Regular");
+            System.out.println("3) Thick");
+            System.out.println("4) Cauliflower");
+            String option = input.nextLine();
+
+            switch (option){
+                case "1" -> {
+                    crust = "Thin";
+                    setCrusts(new String[]{crust});
+                    running = false;
+                }
+                case "2" -> {
+                    crust = "Regular";
+                    setCrusts(new String[]{crust});
+                    running = false;
+                }
+                case "3" -> {
+                    crust = "Thick";
+                    setCrusts(new String[]{crust});
+                    running = false;
+                }
+                case "4" -> {
+                    crust = "Cauliflower";
+                    setCrusts(new String[]{crust});
+                    running = false;
+                }
+                default -> System.out.println("Not On The Menu");
+            }
+        }
+    }
+
+    public void chooseMeat(String[] meats){
+    }
+    public void chooseCheese(String[] cheeses){
+    }
+    public void chooseRegularTopping(String[] regularToppings){
+    }
+    public void chooseSauce(String[] sauces){
+    }
 
     public void addDrink(){}
     // Helper Methods for addDrink()
