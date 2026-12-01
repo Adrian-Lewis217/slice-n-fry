@@ -3,6 +3,7 @@ package com.pluralsight.screen;
 import com.pluralsight.custom.Cheese;
 import com.pluralsight.custom.Meat;
 import com.pluralsight.custom.RegularTopping;
+import com.pluralsight.custom.Sauce;
 import com.pluralsight.order.Order;
 import com.pluralsight.product.Pizza;
 
@@ -465,15 +466,15 @@ public class Screen {
     public void chooseRegularTopping(String[] regularToppings){
 
         Scanner input = new Scanner(System.in);
-        // prompt the user to choose a cheese
+        // prompt the user to choose a regular topping
         String regularTopping = "";
         boolean extra = false;
 
-        // while loop for the Cheese
+        // while loop for the regular topping
         boolean running = true;
 
         while (running) {
-            // Options for Cheese
+            // Options for regular topping
             System.out.println("Select a regularTopping");
             System.out.println("1) Onions");
             System.out.println("2) Mushrooms");
@@ -538,10 +539,63 @@ public class Screen {
         }
     }
     public void chooseSauce(String[] sauces){
-        // "Marinara","Alfredo","Pesto","BBQ","Buffalo","Olive Oil"
+        Scanner input = new Scanner(System.in);
+        // prompt the user to choose a sauce
+        String sauce = "";
+
+        // while loop for the sauce
+        boolean running = true;
+
+        while (running) {
+            // Options for sauce
+            System.out.println("Select a sauce");
+            System.out.println("1) Marinara");
+            System.out.println("2) Alfredo");
+            System.out.println("3) Pesto");
+            System.out.println("4) BBQ");
+            System.out.println("5) Buffalo");
+            System.out.println("6) Olive Oil");
+            String option = input.nextLine();
+
+            switch (option){
+                case "1" -> {
+                    sauce = "Marinara";
+                    setSauces(new String[]{sauce});
+                    running = false;
+                }
+                case "2" -> {
+                    sauce = "Alfredo";
+                    setSauces(new String[]{sauce});
+                    running = false;
+                }
+                case "3" -> {
+                    sauce = "Pesto";
+                    setSauces(new String[]{sauce});
+                    running = false;
+                }
+                case "4" -> {
+                    sauce = "BBQ";
+                    setSauces(new String[]{sauce});
+                    running = false;
+                }
+                case "5" -> {
+                    sauce = "Buffalo";
+                    setSauces(new String[]{sauce});
+                    running = false;
+                }
+                case "6" -> {
+                    sauce = "Olive Oil";
+                    setSauces(new String[]{sauce});
+                    running = false;
+                }
+                default -> System.out.println("Not On The Menu");
+            }
+            Sauce chooseSauce = new Sauce(sauce);
+        }
     }
 
     public void addDrink(){}
+
     // Helper Methods for addDrink()
     public void chooseDrinkFlavor(){
         // "Cola","Lemonade","Iced Tea","Water"
