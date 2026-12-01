@@ -1,5 +1,6 @@
 package com.pluralsight.screen;
 
+import com.pluralsight.custom.Cheese;
 import com.pluralsight.custom.Meat;
 import com.pluralsight.order.Order;
 import com.pluralsight.product.Pizza;
@@ -232,13 +233,14 @@ public class Screen {
 
         while (running) {
             // Options for Meat
-            System.out.println("Select a crust");
+            System.out.println("Select a meat for pizza");
             System.out.println("1) Pepperoni");
             System.out.println("2) Sausage");
             System.out.println("3) Ham");
             System.out.println("4) Bacon");
             System.out.println("5) Chicken");
             System.out.println("6) Meatball");
+            System.out.println("7) No Meat");
             String option = input.nextLine();
 
             switch (option){
@@ -350,6 +352,114 @@ public class Screen {
         }
     }
     public void chooseCheese(String[] cheeses){
+        Scanner input = new Scanner(System.in);
+        // prompt the user to choose a cheese
+        String cheese = "";
+        boolean extra = false;
+
+        // while loop for the Cheese
+        boolean running = true;
+
+        while (running) {
+            // Options for Cheese
+            System.out.println("Select a cheese");
+            System.out.println("1) Mozzarella");
+            System.out.println("2) Parmesan");
+            System.out.println("3) Ricotta");
+            System.out.println("4) Goat Cheese");
+            System.out.println("5) Feta");
+            String option = input.nextLine();
+
+            switch (option){
+                case "1" -> {
+                    cheese = "Mozzarella";
+                    setCheeses(new String[]{cheese});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                case "2" -> {
+                    cheese = "Parmesan";
+                    setCheeses(new String[]{cheese});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                case "3" -> {
+                    cheese = "Ricotta";
+                    setCheeses(new String[]{cheese});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                case "4" -> {
+                    cheese = "Goat Cheese";
+                    setCheeses(new String[]{cheese});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                case "5" -> {
+                    cheese = "Feta";
+                    setCheeses(new String[]{cheese});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                default -> System.out.println("Not On The Menu");
+            }
+            Cheese chooseCheese = new Cheese(cheese,extra);
+        }
     }
     public void chooseRegularTopping(String[] regularToppings){
     }
