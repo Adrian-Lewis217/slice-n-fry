@@ -1,5 +1,6 @@
 package com.pluralsight.screen;
 
+import com.pluralsight.custom.Meat;
 import com.pluralsight.order.Order;
 import com.pluralsight.product.Pizza;
 
@@ -182,7 +183,7 @@ public class Screen {
         // prompt the user to choose a crust
         String crust = "";
 
-        // while loop for the Add Pizza
+        // while loop for the crust
         boolean running = true;
 
         while (running) {
@@ -221,6 +222,132 @@ public class Screen {
     }
 
     public void chooseMeat(String[] meats){
+        Scanner input = new Scanner(System.in);
+        // prompt the user to choose a meat
+        String meat = "";
+        boolean extra = false;
+
+        // while loop for the meat
+        boolean running = true;
+
+        while (running) {
+            // Options for Meat
+            System.out.println("Select a crust");
+            System.out.println("1) Pepperoni");
+            System.out.println("2) Sausage");
+            System.out.println("3) Ham");
+            System.out.println("4) Bacon");
+            System.out.println("5) Chicken");
+            System.out.println("6) Meatball");
+            String option = input.nextLine();
+
+            switch (option){
+                case "1" -> {
+                    meat = "Pepperoni";
+                    setMeats(new String[]{meat});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                case "2" -> {
+                    meat = "Sausage";
+                    setMeats(new String[]{meat});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                case "3" -> {
+                    meat = "Ham";
+                    setMeats(new String[]{meat});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                case "4" -> {
+                    meat = "Bacon";
+                    setMeats(new String[]{meat});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                case "5" -> {
+                    meat = "Chicken";
+                    setMeats(new String[]{meat});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                case "6" -> {
+                    meat = "Meatball";
+                    setMeats(new String[]{meat});
+                    System.out.print("Do you want extra?(Y/N)");
+
+                    option = input.nextLine();
+
+                    if (option.equalsIgnoreCase("Y")) {
+                        extra = true;
+                    } else if (option.equalsIgnoreCase("N")) {
+                        extra = false;
+                    } else {
+                        System.out.println("Invalid Input");
+                    }
+
+                    running = false;
+                }
+                default -> System.out.println("Not On The Menu");
+            }
+            Meat chooseMeat = new Meat(meat,extra);
+        }
     }
     public void chooseCheese(String[] cheeses){
     }
