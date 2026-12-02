@@ -13,6 +13,6 @@ public class Sauce extends Topping{
 
     @Override
     public BigDecimal getPrice(String size) {
-        return null;
+        return BigDecimal.valueOf(0.00);
     }
 }
