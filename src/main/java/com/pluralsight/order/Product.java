@@ -24,4 +24,11 @@ public abstract class Product {
 
     // Abstract Method
     public abstract BigDecimal getPrice(String size);
+
+    @Override
+    public String toString() {
+        return "Product{" +
+                "size='" + size + '\'' +
+                '}';
+    }
 }

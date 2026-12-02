@@ -52,4 +52,11 @@ public class Meat extends Topping{
         }
         return price;
     }
+
+    @Override
+    public String toString() {
+        return "Meat{" +
+                "extra=" + extra +
+                '}';
+    }
 }

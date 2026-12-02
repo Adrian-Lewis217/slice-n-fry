@@ -1,14 +1,13 @@
 package com.pluralsight.screen;
 
-import com.pluralsight.custom.Cheese;
-import com.pluralsight.custom.Meat;
-import com.pluralsight.custom.RegularTopping;
-import com.pluralsight.custom.Sauce;
+import com.pluralsight.custom.*;
 import com.pluralsight.order.Order;
+import com.pluralsight.order.Product;
 import com.pluralsight.product.Drink;
 import com.pluralsight.product.GarlicKnot;
 import com.pluralsight.product.Pizza;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Scanner;
 
@@ -95,7 +94,44 @@ public class Screen {
     }
 
     public void displayOrder(Order order){
-        order.getProducts();
+        //order.getProducts();
+        for (Product product : order.getProducts()) {
+            // System.out.println(product);
+            if (product instanceof Pizza pizza) {
+                System.out.println("Pizza");
+                System.out.println("--------");
+                System.out.println("Size: " + pizza.getSize());
+                System.out.println("Crust: " + pizza.getCrust());
+                System.out.println("StuffedCrust: " + pizza.isStuffedCrust());
+                System.out.println();
+                for (Topping topping : pizza.getToppings()) {
+                    if (topping instanceof Meat meat) {
+                        System.out.println(topping.getName() + (meat.isExtra() ? " (Extra)" : ""));
+                        System.out.println("Price: $" + topping.getPrice(pizza.getSize()).setScale(2));
+                    } else if (topping instanceof Cheese cheese) {
+                        System.out.println(topping.getName() + (cheese.isExtra() ? " (Extra)" : ""));
+                        System.out.println("Price: $" + topping.getPrice(pizza.getSize()).setScale(2));
+                    } else {
+                        System.out.println(topping.getName());
+                        System.out.println("Price: $" + topping.getPrice(pizza.getSize()).setScale(2));
+                    }
+                }
+                System.out.println();
+                System.out.println("Price: $" + pizza.getPrice(pizza.getSize()).setScale(2));
+            }
+            if (product instanceof Drink drink) {
+                System.out.println("Drink");
+                System.out.println("--------");
+                System.out.println("Size: " + drink.getSize());
+                System.out.println("Flavor: " + drink.getFlavor());
+                System.out.println("Price: $" + drink.getPrice(drink.getSize()).setScale(2));
+            }
+            if (product instanceof GarlicKnot garlicKnot) {
+                System.out.println("Garlic Knot");
+                System.out.println("--------");
+                System.out.println("Price: $" + garlicKnot.getPrice(garlicKnot.getSize()).setScale(2));
+            }
+        }
     }
 
     public void displayHomeScreen(){
@@ -787,5 +823,11 @@ public class Screen {
         order.addProduct(new GarlicKnot());
     }
 
-    public void checkout(){}
+    public void checkout(){
+        System.out.println("\n----- ORDER SUMMARY -----");
+
+        displayOrder(order);
+
+        System.out.println("\nTotal: $" + order.getTotal());
+    }
 }

@@ -52,4 +52,11 @@ public class Receipt {
             System.out.println("Error: " + e.getMessage());
         }
     }
+
+    @Override
+    public String toString() {
+        return "Receipt{" +
+                "fileName=" + fileName +
+                '}';
+    }
 }

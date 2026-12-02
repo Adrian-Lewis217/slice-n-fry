@@ -32,7 +32,7 @@ public class Order {
         products.add(product);
     }
 
-    public BigDecimal getTotal(String size){
+    public BigDecimal getTotal(){
         BigDecimal totalCost = BigDecimal.ZERO;
 
         // get the price for each product in the list

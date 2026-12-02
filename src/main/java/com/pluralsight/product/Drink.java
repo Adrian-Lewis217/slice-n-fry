@@ -14,7 +14,14 @@ public class Drink extends Product {
         this.flavor = flavor;
     }
 
-    // Methods
+    public String getFlavor() {
+        return flavor;
+    }
+
+    public void setFlavor(String flavor) {
+        this.flavor = flavor;
+    }
+// Methods
    /* public String getSize(String size){
         // choose the size of the Drink: Small, Medium or Large
         try {
@@ -50,5 +57,12 @@ public class Drink extends Product {
         }
 
         return price;
+    }
+
+    @Override
+    public String toString() {
+        return "Drink{" +
+                "flavor='" + flavor + '\'' +
+                '}';
     }
 }
