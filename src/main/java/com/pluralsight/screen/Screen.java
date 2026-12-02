@@ -169,23 +169,65 @@ public class Screen {
             System.out.println("5) Regular Topping:");
             System.out.println("6) Sauce:");
             System.out.println("7) Would you like stuffed crust?");
+            System.out.println("8) Add To Order");
             String option = input.nextLine();
 
             switch (option) {
                 case "1" -> chooseCrust(pizza);
-                case "2" -> pizza.getSize();
+                case "2" -> choosePizzaSize(pizza);
                 case "3" -> chooseMeat(pizza);
                 case "4" -> chooseCheese(pizza);
                 case "5" -> chooseRegularTopping(pizza);
                 case "6" -> chooseSauce(pizza);
-                case "7" -> pizza.isStuffedCrust();
+                case "7" -> isPizzaStuffed(pizza);
+                case "8" -> {
+                    order.addProduct(pizza);
+                    running = false;
+                }
                 default -> System.out.println("Not On The Menu");
             }
-            order.addProduct(pizza);
         }
     }
 
     // Helper Methods for addPizza()
+    public void choosePizzaSize(Pizza pizza) {
+        Scanner input = new Scanner(System.in);
+        // choose the size of the pizza: Personal 8, Medium 12 or Large 16
+        String size = "";
+
+        // while loop for the size
+        boolean running = true;
+
+        while (running) {
+            // Options for Crust
+            System.out.println("Select a size");
+            System.out.println("1) Personal 8");
+            System.out.println("2) Medium 12");
+            System.out.println("3) Large 16");
+            String option = input.nextLine();
+
+            switch (option) {
+                case "1" -> {
+                    size = "Personal 8";
+                    running = false;
+                }
+                case "2" -> {
+                    size = "Medium 12";
+                    running = false;
+                }
+                case "3" -> {
+                    size = "Large 16";
+                    running = false;
+                }
+                default -> {
+                    System.out.println("Invalid Size Input");
+                    return;
+                }
+            }
+            pizza.setSize(size);
+        }
+    }
+
     public void chooseCrust(Pizza pizza){
         Scanner input = new Scanner(System.in);
 
@@ -225,7 +267,10 @@ public class Screen {
                     pizza.setCrust(crust);
                     running = false;
                 }
-                default -> System.out.println("Not On The Menu");
+                default -> {
+                    System.out.println("Not On The Menu");
+                    return;
+                }
             }
         }
     }
@@ -354,7 +399,10 @@ public class Screen {
 
                     running = false;
                 }
-                default -> System.out.println("Not On The Menu");
+                default -> {
+                    System.out.println("Not On The Menu");
+                    return;
+                }
             }
             Meat chooseMeat = new Meat(meat,extra);
             pizza.addTopping(chooseMeat);
@@ -466,7 +514,10 @@ public class Screen {
 
                     running = false;
                 }
-                default -> System.out.println("Not On The Menu");
+                default -> {
+                    System.out.println("Not On The Menu");
+                    return;
+                }
             }
             Cheese chooseCheese = new Cheese(cheese,extra);
             pizza.addTopping(chooseCheese);
@@ -543,7 +594,10 @@ public class Screen {
                     setRegularToppings(new String[]{regularTopping});
                     running = false;
                 }
-                default -> System.out.println("Not On The Menu");
+                default -> {
+                    System.out.println("Not On The Menu");
+                    return;
+                }
             }
             RegularTopping chooseRegularTopping = new RegularTopping(regularTopping);
             pizza.addTopping(chooseRegularTopping);
@@ -600,13 +654,36 @@ public class Screen {
                     setSauces(new String[]{sauce});
                     running = false;
                 }
-                default -> System.out.println("Not On The Menu");
+                default -> {
+                    System.out.println("Not On The Menu");
+                    return;
+                }
             }
             Sauce chooseSauce = new Sauce(sauce);
             pizza.addTopping(chooseSauce);
         }
     }
 
+    public void isPizzaStuffed(Pizza pizza){
+        Scanner input = new Scanner(System.in);
+        // Prompt if pizza's crust is stuffed
+        boolean stuffedCrust = false;
+
+        System.out.println("Would you like to add stuffed crust?(Y/N)");
+
+        // if statement for input
+        String option = input.nextLine();
+
+        if (option.equalsIgnoreCase("Y")) {
+            stuffedCrust = true;
+        } else if (option.equalsIgnoreCase("N")) {
+            stuffedCrust = false;
+        } else {
+            System.out.println("Invalid Input");
+            return;
+        }
+        pizza.setStuffedCrust(stuffedCrust);
+    }
     public void addDrink(){
         chooseDrinkFlavor();
     }
@@ -643,7 +720,10 @@ public class Screen {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
                         case "3" -> drinkSize = "Large";
-                        default -> System.out.println("Invalid Input");
+                        default -> {
+                            System.out.println("Invalid Input");
+                            return;
+                        }
                     }
                     running = false;
                 }
@@ -655,7 +735,10 @@ public class Screen {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
                         case "3" -> drinkSize = "Large";
-                        default -> System.out.println("Invalid Input");
+                        default -> {
+                            System.out.println("Invalid Input");
+                            return;
+                        }
                     }
                     running = false;
                 }
@@ -667,7 +750,10 @@ public class Screen {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
                         case "3" -> drinkSize = "Large";
-                        default -> System.out.println("Invalid Input");
+                        default -> {
+                            System.out.println("Invalid Input");
+                            return;
+                        }
                     }
                     running = false;
                 }
@@ -679,14 +765,21 @@ public class Screen {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
                         case "3" -> drinkSize = "Large";
-                        default -> System.out.println("Invalid Input");
+                        default -> {
+                            System.out.println("Invalid Input");
+                            return;
+                        }
                     }
                     running = false;
                 }
 
-                default -> System.out.println("Not On The Menu");
+                default -> {
+                    System.out.println("Not On The Menu");
+                    return;
+                }
             }
             Drink chooseDrinkFlavor = new Drink(drinkSize,drinkFlavor);
+            order.addProduct(chooseDrinkFlavor);
         }
     }
 
