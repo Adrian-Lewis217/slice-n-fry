@@ -22,6 +22,7 @@ public class Pizza extends Product {
     }
 
     public Pizza() {
+        this.toppings = new ArrayList<>();
     }
 
     // Methods
@@ -54,7 +55,7 @@ public class Pizza extends Product {
         toppings.add(topping);
     }
 
-    public String getSize(String size){
+    /*public String getSize(String size){
         // choose the size of the pizza: Personal 8, Medium 12 or Large 16
         try {
             size = "";
@@ -72,7 +73,7 @@ public class Pizza extends Product {
         }
 
         return size;
-    }
+    }*/
 
     @Override
     public BigDecimal getPrice(String size) {

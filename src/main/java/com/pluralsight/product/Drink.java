@@ -15,7 +15,7 @@ public class Drink extends Product {
     }
 
     // Methods
-    public String getSize(String size){
+   /* public String getSize(String size){
         // choose the size of the Drink: Small, Medium or Large
         try {
             size = "";
@@ -31,7 +31,7 @@ public class Drink extends Product {
         }
 
         return size;
-    }
+    }*/
 
     @Override
     public BigDecimal getPrice(String size) {

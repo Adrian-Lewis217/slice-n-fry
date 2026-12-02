@@ -37,8 +37,8 @@ public class Order {
 
         // get the price for each product in the list
         for (Product product : products) {
-            BigDecimal totalPrice = product.getPrice(size);
-            totalCost = totalCost.add(new BigDecimal(String.valueOf(totalPrice)));
+            BigDecimal totalPrice = product.getPrice(product.getSize());
+            totalCost = totalCost.add(totalPrice);
         }
 
         return totalCost;
