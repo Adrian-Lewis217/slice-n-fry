@@ -1,12 +1,17 @@
 package com.pluralsight.screen;
 
+import com.pluralsight.custom.Cheese;
+import com.pluralsight.custom.Meat;
+import com.pluralsight.custom.Topping;
 import com.pluralsight.order.Order;
-
-import java.io.BufferedReader;
+import com.pluralsight.order.Product;
+import com.pluralsight.product.Drink;
+import com.pluralsight.product.GarlicKnot;
+import com.pluralsight.product.Pizza;
 import java.io.BufferedWriter;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Receipt {
     private final LocalDateTime fileName = LocalDateTime.now();
@@ -20,37 +25,70 @@ public class Receipt {
     // Methods
 
 
+    public LocalDateTime getFileName() {
+        return fileName;
+    }
+
     public void createFile(Order order){
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(String.valueOf(fileName)))){
-            // Header is the date and time of the order
-            bw.write(String.valueOf(fileName));
-            // Write the order's receipt
-            bw.write(String.valueOf(order));
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd-HH-mm-ss");
 
-            // add file to a folder
+        String formattedFileName = fileName.format(dateTimeFormatter);
+        // add a path to a folder
+        String filePath = "receipts/" + formattedFileName + ".txt";
 
+        try {
+            BufferedWriter bw = new BufferedWriter(new FileWriter((filePath)));
+
+            // display the receipt
+            String receiptText = createReceipt(order);
+
+            // write the text to the file
+            bw.write(receiptText);
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
-    public void printReceipt(){
-        try (BufferedReader br = new BufferedReader(new FileReader(String.valueOf(fileName)))) {
-            String line;
 
-            // first line should be the date and time
-            int lineNumber = 0;
+    public String createReceipt(Order order){
+        StringBuilder receipt = new StringBuilder();
 
-            // while loop for reading the receipt
-            while ((line = br.readLine()) != null){
-                String[] sections = line.split("");
-                if (lineNumber == 0) {
-                    String receiptName;
+        for (Product product : order.getProducts()) {
+            if (product instanceof Pizza pizza) {
+                receipt.append("Pizza\n");
+                receipt.append("--------\n");
+                receipt.append("Size: ").append(pizza.getSize()).append("\n");
+                receipt.append("Crust: ").append(pizza.getCrust()).append("\n");
+                receipt.append("Stuffed Crust: ").append(pizza.isStuffedCrust() ? "(Yes)" : "(No)").append("\n");
+                for (Topping topping : pizza.getToppings()) {
+                    if (topping instanceof Meat meat) {
+                        receipt.append(topping.getName()).append(meat.isExtra() ? " (Extra)" : "").append("\n");
+                        receipt.append("Price: $").append(topping.getPrice(pizza.getSize()).setScale(2)).append("\n");
+                    } else if (topping instanceof Cheese cheese) {
+                        receipt.append(topping.getName()).append(cheese.isExtra() ? " (Extra)" : "").append("\n");
+                        receipt.append("Price: $").append(topping.getPrice(pizza.getSize()).setScale(2)).append("\n");
+                    } else {
+                        receipt.append(topping.getName()).append("\n");
+                        receipt.append("Price: $").append(topping.getPrice(pizza.getSize()).setScale(2)).append("\n");
+                    }
                 }
+                receipt.append("Price: $").append(pizza.getPrice(pizza.getSize()).setScale(2)).append("\n");
             }
-
-        } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
+            if (product instanceof Drink drink) {
+                receipt.append("Drink\n");
+                receipt.append("--------\n");
+                receipt.append("Size: ").append(drink.getSize()).append("\n");
+                receipt.append("Flavor: ").append(drink.getFlavor()).append("\n");
+                receipt.append("Price: $").append(drink.getPrice(drink.getSize()).setScale(2)).append("\n");
+            }
+            if (product instanceof GarlicKnot garlicKnot) {
+                receipt.append("Garlic Knot\n");
+                receipt.append("--------\n");
+                receipt.append("Price: $").append(garlicKnot.getPrice(garlicKnot.getSize()).setScale(2)).append("\n");
+            }
         }
+        receipt.append("\nTotal: $").append(order.getTotal().setScale(2)).append("\n");
+
+        return receipt.toString();
     }
 
     @Override

@@ -94,15 +94,13 @@ public class Screen {
     }
 
     public void displayOrder(Order order){
-        //order.getProducts();
         for (Product product : order.getProducts()) {
-            // System.out.println(product);
             if (product instanceof Pizza pizza) {
                 System.out.println("Pizza");
                 System.out.println("--------");
                 System.out.println("Size: " + pizza.getSize());
                 System.out.println("Crust: " + pizza.getCrust());
-                System.out.println("StuffedCrust: " + (pizza.isStuffedCrust() ? "(Yes)" : "(No)"));
+                System.out.println("Stuffed Crust: " + (pizza.isStuffedCrust() ? "(Yes)" : "(No)"));
                 System.out.println();
                 for (Topping topping : pizza.getToppings()) {
                     if (topping instanceof Meat meat) {
@@ -844,6 +842,9 @@ public class Screen {
         // if pizza is empty prompt to choose drink or garlic knot to proceed
         displayOrder(order);
 
-        System.out.println("\nTotal: $" + order.getTotal());
+        System.out.println("\nTotal: $" + order.getTotal().setScale(2));
+
+        Receipt receipt = new Receipt();
+        receipt.createFile(order);
     }
 }
