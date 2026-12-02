@@ -29,7 +29,6 @@ public class Order {
 
     public void addProduct(Product product){
         // add a product to the list of products
-        List<Product> products = new ArrayList<>();
         products.add(product);
     }
 

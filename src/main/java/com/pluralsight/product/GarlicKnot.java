@@ -11,6 +11,8 @@ public class GarlicKnot extends Product {
         super(size);
     }
 
+    public GarlicKnot() {
+    }
     // Methods
 
     @Override

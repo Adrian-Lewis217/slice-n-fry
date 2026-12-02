@@ -6,6 +6,7 @@ import com.pluralsight.custom.RegularTopping;
 import com.pluralsight.custom.Sauce;
 import com.pluralsight.order.Order;
 import com.pluralsight.product.Drink;
+import com.pluralsight.product.GarlicKnot;
 import com.pluralsight.product.Pizza;
 
 import java.util.Arrays;
@@ -96,6 +97,7 @@ public class Screen {
     public void displayOrder(Order order){
         order.getProducts();
     }
+
     public void displayHomeScreen(){
         Scanner input = new Scanner(System.in);
 
@@ -117,6 +119,7 @@ public class Screen {
             }
         }
     }
+
     public void displayOrderScreen(){
         Scanner input = new Scanner(System.in);
         // display orders made so far
@@ -169,19 +172,21 @@ public class Screen {
             String option = input.nextLine();
 
             switch (option) {
-                case "1" -> chooseCrust(crusts);
+                case "1" -> chooseCrust(pizza);
                 case "2" -> pizza.getSize();
-                case "3" -> chooseMeat(meats);
-                case "4" -> chooseCheese(cheeses);
-                case "5" -> chooseRegularTopping(regularToppings);
-                case "6" -> chooseSauce(sauces);
+                case "3" -> chooseMeat(pizza);
+                case "4" -> chooseCheese(pizza);
+                case "5" -> chooseRegularTopping(pizza);
+                case "6" -> chooseSauce(pizza);
                 case "7" -> pizza.isStuffedCrust();
                 default -> System.out.println("Not On The Menu");
             }
+            order.addProduct(pizza);
         }
     }
+
     // Helper Methods for addPizza()
-    public void chooseCrust(String[] crusts){
+    public void chooseCrust(Pizza pizza){
         Scanner input = new Scanner(System.in);
 
         // prompt the user to choose a crust
@@ -202,22 +207,22 @@ public class Screen {
             switch (option){
                 case "1" -> {
                     crust = "Thin";
-                    setCrusts(new String[]{crust});
+                    pizza.setCrust(crust);
                     running = false;
                 }
                 case "2" -> {
                     crust = "Regular";
-                    setCrusts(new String[]{crust});
+                    pizza.setCrust(crust);
                     running = false;
                 }
                 case "3" -> {
                     crust = "Thick";
-                    setCrusts(new String[]{crust});
+                    pizza.setCrust(crust);
                     running = false;
                 }
                 case "4" -> {
                     crust = "Cauliflower";
-                    setCrusts(new String[]{crust});
+                    pizza.setCrust(crust);
                     running = false;
                 }
                 default -> System.out.println("Not On The Menu");
@@ -225,7 +230,7 @@ public class Screen {
         }
     }
 
-    public void chooseMeat(String[] meats){
+    public void chooseMeat(Pizza pizza){
         Scanner input = new Scanner(System.in);
         // prompt the user to choose a meat
         String meat = "";
@@ -352,9 +357,11 @@ public class Screen {
                 default -> System.out.println("Not On The Menu");
             }
             Meat chooseMeat = new Meat(meat,extra);
+            pizza.addTopping(chooseMeat);
         }
     }
-    public void chooseCheese(String[] cheeses){
+
+    public void chooseCheese(Pizza pizza){
         Scanner input = new Scanner(System.in);
         // prompt the user to choose a cheese
         String cheese = "";
@@ -462,9 +469,11 @@ public class Screen {
                 default -> System.out.println("Not On The Menu");
             }
             Cheese chooseCheese = new Cheese(cheese,extra);
+            pizza.addTopping(chooseCheese);
         }
     }
-    public void chooseRegularTopping(String[] regularToppings){
+
+    public void chooseRegularTopping(Pizza pizza){
 
         Scanner input = new Scanner(System.in);
         // prompt the user to choose a regular topping
@@ -537,9 +546,11 @@ public class Screen {
                 default -> System.out.println("Not On The Menu");
             }
             RegularTopping chooseRegularTopping = new RegularTopping(regularTopping);
+            pizza.addTopping(chooseRegularTopping);
         }
     }
-    public void chooseSauce(String[] sauces){
+
+    public void chooseSauce(Pizza pizza){
         Scanner input = new Scanner(System.in);
         // prompt the user to choose a sauce
         String sauce = "";
@@ -592,10 +603,13 @@ public class Screen {
                 default -> System.out.println("Not On The Menu");
             }
             Sauce chooseSauce = new Sauce(sauce);
+            pizza.addTopping(chooseSauce);
         }
     }
 
-    public void addDrink(){}
+    public void addDrink(){
+        chooseDrinkFlavor();
+    }
 
     // Helper Methods for addDrink()
     public void chooseDrinkFlavor(){
@@ -676,8 +690,9 @@ public class Screen {
         }
     }
 
+    public void addGarlicKnot(){
+        order.addProduct(new GarlicKnot());
+    }
 
-
-    public void addGarlicKnot(){}
     public void checkout(){}
 }
