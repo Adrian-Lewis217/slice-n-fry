@@ -102,7 +102,7 @@ public class Screen {
                 System.out.println("--------");
                 System.out.println("Size: " + pizza.getSize());
                 System.out.println("Crust: " + pizza.getCrust());
-                System.out.println("StuffedCrust: " + pizza.isStuffedCrust());
+                System.out.println("StuffedCrust: " + (pizza.isStuffedCrust() ? "(Yes)" : "(No)"));
                 System.out.println();
                 for (Topping topping : pizza.getToppings()) {
                     if (topping instanceof Meat meat) {
@@ -720,6 +720,7 @@ public class Screen {
         }
         pizza.setStuffedCrust(stuffedCrust);
     }
+
     public void addDrink(){
         chooseDrinkFlavor();
     }
@@ -766,6 +767,9 @@ public class Screen {
                 case "2" -> {
                     drinkFlavor = "Lemonade";
                     setDrinkFlavors(new String[]{drinkFlavor});
+                    System.out.println("1) Small");
+                    System.out.println("2) Medium");
+                    System.out.println("3) Large");
                     option = input.nextLine();
                     switch (option) {
                         case "1" -> drinkSize = "Small";
@@ -781,6 +785,9 @@ public class Screen {
                 case "3" -> {
                     drinkFlavor = "Iced Tea";
                     setDrinkFlavors(new String[]{drinkFlavor});
+                    System.out.println("1) Small");
+                    System.out.println("2) Medium");
+                    System.out.println("3) Large");
                     option = input.nextLine();
                     switch (option) {
                         case "1" -> drinkSize = "Small";
@@ -796,6 +803,9 @@ public class Screen {
                 case "4" -> {
                     drinkFlavor = "Water";
                     setDrinkFlavors(new String[]{drinkFlavor});
+                    System.out.println("1) Small");
+                    System.out.println("2) Medium");
+                    System.out.println("3) Large");
                     option = input.nextLine();
                     switch (option) {
                         case "1" -> drinkSize = "Small";
@@ -826,6 +836,12 @@ public class Screen {
     public void checkout(){
         System.out.println("\n----- ORDER SUMMARY -----");
 
+        // if order is empty prompt and return
+        if (order.isEmpty()) {
+            System.out.println(" Please choose a item");
+            return;
+        }
+        // if pizza is empty prompt to choose drink or garlic knot to proceed
         displayOrder(order);
 
         System.out.println("\nTotal: $" + order.getTotal());
