@@ -1,4 +1,4 @@
-# Project Title
+# Slice 'N' Fry
 
 <!-- HOW TO USE THIS TEMPLATE
      Save it as README.md at the root of your project, next to pom.xml. Replace every comment like this one
@@ -8,12 +8,14 @@
 
 <!-- One sentence under the title: what the app is, for whom.
      Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
-
+A console app that lets the customer build their own order.
 ## Description of the Project
 
 <!-- Three to five sentences. What the application does, who uses it, what problem it solves.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
-
+This is an application for a pizza store that stores the orders to a receipts folder. 
+The customer will build their specific order and the app will send a receipt named by the date and time the order was created.
+This will help the store keep up with old and new order to keep the workflow steady.
 ## Class Diagram
 
 <!-- OPTIONAL. Only when the project asks for one (Capstone 2 onward). Export the diagram as a PNG into the

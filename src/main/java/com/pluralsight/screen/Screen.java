@@ -250,7 +250,7 @@ public class Screen {
         Scanner input = new Scanner(System.in);
 
         // prompt the user to choose a crust
-        String crust = "";
+        String crust;
 
         // while loop for the crust
         boolean running = true;
@@ -543,7 +543,6 @@ public class Screen {
         Scanner input = new Scanner(System.in);
         // prompt the user to choose a regular topping
         String regularTopping = "";
-        boolean extra = false;
 
         // while loop for the regular topping
         boolean running = true;
