@@ -53,7 +53,7 @@ public class Screen {
     public void displayOrder(Order order){
         for (Product product : order.getProducts()) {
             if (product instanceof Pizza pizza) {
-                System.out.println("Pizza");
+                System.out.println("\nPizza");
                 System.out.println("--------");
                 System.out.println("Size: " + pizza.getSize());
                 System.out.println("Crust: " + pizza.getCrust());
@@ -75,7 +75,7 @@ public class Screen {
                 System.out.println("Price: $" + pizza.getPrice(pizza.getSize()).setScale(2));
             }
             if (product instanceof Drink drink) {
-                System.out.println("Drink");
+                System.out.println("\nDrink");
                 System.out.println("--------");
                 System.out.println("Size: " + drink.getSize());
                 System.out.println("Flavor: " + drink.getFlavor());
@@ -83,7 +83,7 @@ public class Screen {
                 System.out.println();
             }
             if (product instanceof GarlicKnot garlicKnot) {
-                System.out.println("Garlic Knot");
+                System.out.println("\nGarlic Knot");
                 System.out.println("--------");
                 System.out.println("Price: $" + garlicKnot.getPrice(garlicKnot.getSize()).setScale(2));
                 System.out.println();
@@ -97,7 +97,8 @@ public class Screen {
         // while loop for the Home Screen
         boolean running = true;
         while (running) {
-            System.out.println("Home");
+            displayHomeLogo();
+            System.out.println("-----------");
             System.out.println("1) New Order");
             System.out.println("0) Exit");
             System.out.print("Enter Option: ");
@@ -831,11 +832,39 @@ public class Screen {
         System.out.println("------------");
 
         // display the total of order
+        System.out.println("------------");
         System.out.println("\nTotal: $" + order.getTotal().setScale(2));
         System.out.println("------------");
 
         // create a receipt and add to folder
         Receipt receipt = new Receipt();
+        System.out.println("\nCreating the file");
         receipt.createFile(order);
+        System.out.println();
     }
+
+    public void displayHomeLogo() {
+        System.out.println("""
+                ========================================================================
+                
+                 ███████╗██╗     ██╗ ██████╗███████╗
+                 ██╔════╝██║     ██║██╔════╝██╔════╝
+                 ███████╗██║     ██║██║     █████╗
+                 ╚════██║██║     ██║██║     ██╔══╝
+                 ███████║███████╗██║╚██████╗███████╗
+                 ╚══════╝╚══════╝╚═╝ ╚═════╝╚══════╝
+                
+                  ███╗   ██╗      ███████╗██████╗ ██╗   ██╗
+                  ████╗  ██║      ██╔════╝██╔══██╗╚██╗ ██╔╝
+                  ██╔██╗ ██║█████╗█████╗  ██████╔╝ ╚████╔╝
+                  ██║╚██╗██║╚════╝██╔══╝  ██╔══██╗  ╚██╔╝
+                  ██║ ╚████║      ██║     ██║  ██║   ██║
+                  ╚═╝  ╚═══╝      ╚═╝     ╚═╝  ╚═╝   ╚═╝
+                
+                                         HOME
+                
+                ========================================================================
+                """);
+    }
+
 }
