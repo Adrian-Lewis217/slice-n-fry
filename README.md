@@ -33,9 +33,9 @@ This will help the store keep up with old and new order to keep the workflow ste
      - Shows every product in the store
      - Searches products by name (bonus) -->
 
--
--
--
+- add any product to the receipt
+- shows the cost of products and toppings
+- can view all receipts made in the folder
 
 ## User Stories
 
@@ -43,8 +43,12 @@ This will help the store keep up with old and new order to keep the workflow ste
      As a [type of user], I want [some goal] so that [some reason].
      Same text as the cards on your GitHub project board. -->
 
-- As a ..., I want ..., so that ...
-- As a ..., I want ..., so that ...
+- As a customer, I want to build my own pizza, so that I can enjoy my own custom order
+- As a customer, I want to have an order without pizza, so that I can only order a drink and/or garlic knot
+- As a customer, I want to add any amount of items to my order, so that I can share with others
+- As a customer, I want to add a drink or garlic knot to my order, so that I can fully enjoy my order
+- As a customer, I want to be told if I doing something worry, so that I have a easier time ordering from the app
+- As a customer, I want to view my orders before checking out, so that I can confirm my order before paying
 
 ## Setup
 
@@ -70,7 +74,7 @@ This will help the store keep up with old and new order to keep the workflow ste
      - `inventory.csv` sits at the project root, next to `pom.xml`. The program reads it at start.
      - `logs.txt` is created by the program at the project root on the first run. -->
 
--
+- The program need a receipt folder to store the receipts made it the code
 
 ## Technologies Used
 
@@ -104,31 +108,50 @@ This will help the store keep up with old and new order to keep the workflow ste
      demo day and what you talk about in an interview. -->
 
 ```java
-
+for (Product product : order.getProducts()) {
+            if (product instanceof Pizza pizza) {
+                receipt.append("Pizza\n");
+                receipt.append("--------\n");
+                receipt.append("Size: ").append(pizza.getSize()).append("\n");
+                receipt.append("Crust: ").append(pizza.getCrust()).append("\n");
+                receipt.append("Stuffed Crust: ").append(pizza.isStuffedCrust() ? "(Yes)" : "(No)").append("\n");
+                for (Topping topping : pizza.getToppings()) {
+                    if (topping instanceof Meat meat) {
+                        receipt.append(topping.getName()).append(meat.isExtra() ? " (Extra)" : "").append("\n");
+                        receipt.append("Price: $").append(topping.getPrice(pizza.getSize()).setScale(2)).append("\n");
+                    } else if (topping instanceof Cheese cheese) {
+                        receipt.append(topping.getName()).append(cheese.isExtra() ? " (Extra)" : "").append("\n");
+                        receipt.append("Price: $").append(topping.getPrice(pizza.getSize()).setScale(2)).append("\n");
+                    } else {
+                        receipt.append(topping.getName()).append("\n");
+                        receipt.append("Price: $").append(topping.getPrice(pizza.getSize()).setScale(2)).append("\n");
+                    }
 ```
-
+This code build the receipt in the file so it can be added to the folder. I chose to use a StringBuilder because I want to practice more with it, and better my understanding of when it would be used when coding.
 ## Future Work
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
--
--
+- create images for each of my screens
+- used the stream() to make my code look cleaner
+- use unit testing for my methods
 
 ## Resources
 
 <!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
 
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
--
+- CoPilot AI Agent: <https://copilot.cloud.microsoft/chat/agent/T_20b53e3f-d488-d128-27fc-440ed32e7a02.eade2051-4773-4cb0-aa3e-b17cdf11ebd4.gpt.17fde386-a7a1-4dd0-a089-a0b0a70bb567?lhredirected=1&fromcode=cmm5vstpudj&es=AutoSignIn&redirfrom=[%22userTypeCookie%22%2C%22cosmicRingCookie%22]>
 
 ## Author
 
 <!-- Your name and, if you like, your GitHub profile link. For a team workshop, one line per person with what each one built. -->
 
-- **Your Name**
+- **Adrian Lewis**
 
 ## Thanks
 
 <!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
 
+- Thank you to Raymond for the many resources he created to help with this project
 - Thank you to ... for ...
