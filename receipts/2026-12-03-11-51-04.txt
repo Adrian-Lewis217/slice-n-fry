@@ -1,0 +1,38 @@
+Pizza
+--------
+Size: Medium 12
+Crust: Thin
+Stuffed Crust: (No)
+Pepperoni (Extra)
+Price: $3.00
+Mozzarella
+Price: $1.50
+Spinach
+Price: $0.00
+Marinara
+Price: $0.00
+Price: $16.50
+Drink
+--------
+Size: Large
+Flavor: Cola
+Price: $3.00
+Drink
+--------
+Size: Large
+Flavor: Iced Tea
+Price: $3.00
+Garlic Knot
+--------
+Price: $1.50
+Garlic Knot
+--------
+Price: $1.50
+Garlic Knot
+--------
+Price: $1.50
+Garlic Knot
+--------
+Price: $1.50
+
+Total: $28.50

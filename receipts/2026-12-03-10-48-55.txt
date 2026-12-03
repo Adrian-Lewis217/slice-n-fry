@@ -1,0 +1,13 @@
+Drink
+--------
+Size: Small
+Flavor: Cola
+Price: $2.00
+Garlic Knot
+--------
+Price: $1.50
+Garlic Knot
+--------
+Price: $1.50
+
+Total: $5.00

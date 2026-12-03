@@ -110,8 +110,11 @@ public class Screen {
                 case "0" -> running = false;
                 default -> {
                     System.out.println("Invalid Option");
-                    return;
+                    System.out.println("Choose A Number To Continue");
                 }
+            }
+            if (!order.isEmpty()){
+                running = false;
             }
         }
     }
@@ -143,17 +146,23 @@ public class Screen {
                 case "2" -> addDrink();
                 case "3" -> addGarlicKnot();
                 case "4" -> {
+                    if (order.isEmpty()){
+                        System.out.println("---------------------------------------------");
+                        System.out.println("Pick A Number For Option To Process To Checkout");
+                        System.out.println("----------------------------------------------");
+                    } else {
                     checkout();
                     running = false;
+                    }
                 }
                 case "5" -> {
                     System.out.println();
-                    return;
+                    running = false;
                 }
                 case "0" -> running = false;
                 default -> {
                     System.out.println("Option don't exist");
-                    return;
+                    System.out.println("Choose A Number To Order");
                 }
             }
         }
@@ -191,7 +200,9 @@ public class Screen {
                     order.addProduct(pizza);
                     running = false;
                 }
-                default -> System.out.println("Not On The Menu");
+                default -> {
+                    System.out.println("Choose A Number To Create Pizza");
+                }
             }
         }
     }
@@ -229,7 +240,6 @@ public class Screen {
                 }
                 default -> {
                     System.out.println("Invalid Size Input");
-                    return;
                 }
             }
             pizza.setSize(size);
@@ -278,7 +288,6 @@ public class Screen {
                 }
                 default -> {
                     System.out.println("Invalid Crust Input");
-                    return;
                 }
             }
         }
@@ -409,10 +418,7 @@ public class Screen {
 
                     running = false;
                 }
-                default -> {
-                    System.out.println("Invalid Meat Input");
-                    return;
-                }
+                default -> System.out.println("Invalid Meat Input");
             }
             Meat chooseMeat = new Meat(meat,extra);
             pizza.addTopping(chooseMeat);
@@ -525,10 +531,7 @@ public class Screen {
 
                     running = false;
                 }
-                default -> {
-                    System.out.println("Invalid Cheese Input");
-                    return;
-                }
+                default -> System.out.println("Invalid Cheese Input");
             }
             Cheese chooseCheese = new Cheese(cheese,extra);
             pizza.addTopping(chooseCheese);
@@ -606,10 +609,7 @@ public class Screen {
                     setRegularToppings(new String[]{regularTopping});
                     running = false;
                 }
-                default -> {
-                    System.out.println("Invalid Topping Input");
-                    return;
-                }
+                default -> System.out.println("Invalid Topping Input");
             }
             RegularTopping chooseRegularTopping = new RegularTopping(regularTopping);
             pizza.addTopping(chooseRegularTopping);
@@ -667,10 +667,7 @@ public class Screen {
                     setSauces(new String[]{sauce});
                     running = false;
                 }
-                default -> {
-                    System.out.println("Invalid Sauce Input");
-                    return;
-                }
+                default -> System.out.println("Invalid Sauce Input");
             }
             Sauce chooseSauce = new Sauce(sauce);
             pizza.addTopping(chooseSauce);
@@ -693,7 +690,6 @@ public class Screen {
             stuffedCrust = false;
         } else {
             System.out.println("Invalid Input");
-            return;
         }
         pizza.setStuffedCrust(stuffedCrust);
     }
@@ -736,10 +732,7 @@ public class Screen {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
                         case "3" -> drinkSize = "Large";
-                        default -> {
-                            System.out.println("Invalid Input");
-                            return;
-                        }
+                        default -> System.out.println("Invalid Input");
                     }
                     running = false;
                 }
@@ -756,10 +749,7 @@ public class Screen {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
                         case "3" -> drinkSize = "Large";
-                        default -> {
-                            System.out.println("Invalid Input");
-                            return;
-                        }
+                        default -> System.out.println("Invalid Input");
                     }
                     running = false;
                 }
@@ -776,10 +766,7 @@ public class Screen {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
                         case "3" -> drinkSize = "Large";
-                        default -> {
-                            System.out.println("Invalid Input");
-                            return;
-                        }
+                        default -> System.out.println("Invalid Input");
                     }
                     running = false;
                 }
@@ -796,18 +783,12 @@ public class Screen {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
                         case "3" -> drinkSize = "Large";
-                        default -> {
-                            System.out.println("Invalid Input");
-                            return;
-                        }
+                        default -> System.out.println("Invalid Input");
                     }
                     running = false;
                 }
 
-                default -> {
-                    System.out.println("Invalid Drink Input");
-                    return;
-                }
+                default -> System.out.println("Invalid Drink Input");
             }
             Drink chooseDrinkFlavor = new Drink(drinkSize,drinkFlavor);
             order.addProduct(chooseDrinkFlavor);
@@ -819,7 +800,7 @@ public class Screen {
     }
 
     public void checkout(){
-        System.out.println("\n----- ORDER SUMMARY -----");
+        System.out.println("\n----- RECEIPT FOR ORDER -----");
 
         // if order is empty prompt and return
         if (order.isEmpty()) {
@@ -832,8 +813,8 @@ public class Screen {
         System.out.println("------------");
 
         // display the total of order
-        System.out.println("------------");
-        System.out.println("\nTotal: $" + order.getTotal().setScale(2));
+        System.out.println("\n------------");
+        System.out.println("Total: $" + order.getTotal().setScale(2));
         System.out.println("------------");
 
         // create a receipt and add to folder
@@ -841,6 +822,8 @@ public class Screen {
         System.out.println("\nCreating the file");
         receipt.createFile(order);
         System.out.println();
+        System.out.println("You order was successfully added");
+        System.out.println("Thank you for creating with us.");
     }
 
     public void displayHomeLogo() {
