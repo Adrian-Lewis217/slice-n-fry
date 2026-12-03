@@ -6,19 +6,13 @@ public abstract class Topping {
     private String name;
 
     // Constructor
-
     public Topping(String name) {
         this.name = name;
     }
 
     // Methods
-
     public String getName() {
         return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public abstract BigDecimal getPrice(String size);

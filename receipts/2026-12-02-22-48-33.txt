@@ -1,0 +1,15 @@
+Drink
+--------
+Size: Small
+Flavor: Cola
+Price: $2.00
+Garlic Knot
+--------
+Price: $1.50
+Drink
+--------
+Size: Small
+Flavor: Lemonade
+Price: $2.00
+
+Total: $5.50

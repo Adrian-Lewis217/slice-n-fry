@@ -6,25 +6,20 @@ public class Meat extends Topping{
     private boolean extra;
 
     // Constructor
-
     public Meat(String name, boolean extra) {
         super(name);
         this.extra = extra;
     }
 
     // Methods
-
     public boolean isExtra() {
         return extra;
-    }
-
-    public void setExtra(boolean extra) {
-        this.extra = extra;
     }
 
     @Override
     public BigDecimal getPrice(String size) {
         BigDecimal price = BigDecimal.ZERO;
+
         // calculate the price of the meat and if extra add addition fee
         try {
             switch (size) {

@@ -13,7 +13,7 @@ public abstract class Product {
     public Product() {
     }
 
-    // Method
+    // Methods
     public String getSize() {
         return size;
     }

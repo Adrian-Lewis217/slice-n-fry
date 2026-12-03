@@ -6,9 +6,6 @@ import com.pluralsight.order.Product;
 import com.pluralsight.product.Drink;
 import com.pluralsight.product.GarlicKnot;
 import com.pluralsight.product.Pizza;
-
-import java.math.BigDecimal;
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class Screen {
@@ -19,8 +16,8 @@ public class Screen {
     private String[] regularToppings;
     private String[] sauces;
     private String[] drinkFlavors;
-    // Constructor
 
+    // Constructor
     public Screen(Order order) {
         this.order = order;
         crusts = new String[]{"Thin","Regular","Thick","Cauliflower"};
@@ -32,61 +29,21 @@ public class Screen {
         drinkFlavors = new String[]{"Cola","Lemonade","Iced Tea","Water"};
     }
 
-    public Screen() {
-    }
-
     // Methods
-
-    public Order getOrder() {
-        return order;
-    }
-
-    public void setOrder(Order order) {
-        this.order = order;
-    }
-
-    public String[] getCrusts() {
-        return crusts;
-    }
-
-    public void setCrusts(String[] crusts) {
-        this.crusts = crusts;
-    }
-
-    public String[] getMeats() {
-        return meats;
-    }
-
     public void setMeats(String[] meats) {
         this.meats = meats;
-    }
-
-    public String[] getCheeses() {
-        return cheeses;
     }
 
     public void setCheeses(String[] cheeses) {
         this.cheeses = cheeses;
     }
 
-    public String[] getRegularToppings() {
-        return regularToppings;
-    }
-
     public void setRegularToppings(String[] regularToppings) {
         this.regularToppings = regularToppings;
     }
 
-    public String[] getSauces() {
-        return sauces;
-    }
-
     public void setSauces(String[] sauces) {
         this.sauces = sauces;
-    }
-
-    public String[] getDrinkFlavors() {
-        return drinkFlavors;
     }
 
     public void setDrinkFlavors(String[] drinkFlavors) {
@@ -123,11 +80,13 @@ public class Screen {
                 System.out.println("Size: " + drink.getSize());
                 System.out.println("Flavor: " + drink.getFlavor());
                 System.out.println("Price: $" + drink.getPrice(drink.getSize()).setScale(2));
+                System.out.println();
             }
             if (product instanceof GarlicKnot garlicKnot) {
                 System.out.println("Garlic Knot");
                 System.out.println("--------");
                 System.out.println("Price: $" + garlicKnot.getPrice(garlicKnot.getSize()).setScale(2));
+                System.out.println();
             }
         }
     }
@@ -141,7 +100,9 @@ public class Screen {
             System.out.println("Home");
             System.out.println("1) New Order");
             System.out.println("0) Exit");
-            String option = input.nextLine();
+            System.out.print("Enter Option: ");
+            String option = input.nextLine().trim();
+
             // If 1 begin the order, else exit
             switch (option) {
                 case "1" -> displayOrderScreen();
@@ -156,30 +117,41 @@ public class Screen {
 
     public void displayOrderScreen(){
         Scanner input = new Scanner(System.in);
-        // display orders made so far
-        displayOrder(order);
 
         // while loop for the Order Screen
         boolean running = true;
 
         while (running) {
+            // display orders made so far
+            System.out.println("\nYour Order");
+            System.out.println("-----------------");
             // Starting Options for Order Screen
-            System.out.println("Order");
+            displayOrder(order);
+            System.out.println("-----------------");
+            System.out.println("\nOrder");
             System.out.println("1) Add Pizza");
             System.out.println("2) Add Drink");
             System.out.println("3) Add Garlic Knots");
             System.out.println("4) Checkout");
             System.out.println("5) Cancel Order");
-            String option = input.nextLine();
+            System.out.print("Enter Option: ");
+            String option = input.nextLine().trim();
 
             switch (option) {
                 case "1" -> addPizza();
                 case "2" -> addDrink();
                 case "3" -> addGarlicKnot();
-                case "4" -> checkout();
+                case "4" -> {
+                    checkout();
+                    running = false;
+                }
+                case "5" -> {
+                    System.out.println();
+                    return;
+                }
                 case "0" -> running = false;
                 default -> {
-                    System.out.println("Not On The Menu");
+                    System.out.println("Option don't exist");
                     return;
                 }
             }
@@ -193,9 +165,8 @@ public class Screen {
         boolean running = true;
 
         while (running) {
-            // Starting Options for Order Screen
-            System.out.println("Add Pizza");
-            System.out.println("Selection");
+            // Starting Options for addPizza Screen
+            System.out.println("\nAdd Pizza");
             System.out.println("1) Crust:");
             System.out.println("2) Pizza Size:");
             System.out.println("3) Meat:");
@@ -204,7 +175,8 @@ public class Screen {
             System.out.println("6) Sauce:");
             System.out.println("7) Would you like stuffed crust?");
             System.out.println("8) Add To Order");
-            String option = input.nextLine();
+            System.out.print("Enter Custom Option: ");
+            String option = input.nextLine().trim();
 
             switch (option) {
                 case "1" -> chooseCrust(pizza);
@@ -234,11 +206,12 @@ public class Screen {
 
         while (running) {
             // Options for Crust
-            System.out.println("Select a size");
+            System.out.println("\nSelect A Size");
             System.out.println("1) Personal 8");
             System.out.println("2) Medium 12");
             System.out.println("3) Large 16");
-            String option = input.nextLine();
+            System.out.print("Enter Size: ");
+            String option = input.nextLine().trim();
 
             switch (option) {
                 case "1" -> {
@@ -273,12 +246,13 @@ public class Screen {
 
         while (running) {
             // Options for Crust
-            System.out.println("Select a crust");
+            System.out.println("\nSelect A Crust");
             System.out.println("1) Thin");
             System.out.println("2) Regular");
             System.out.println("3) Thick");
             System.out.println("4) Cauliflower");
-            String option = input.nextLine();
+            System.out.print("Enter Crust: ");
+            String option = input.nextLine().trim();
 
             switch (option){
                 case "1" -> {
@@ -302,7 +276,7 @@ public class Screen {
                     running = false;
                 }
                 default -> {
-                    System.out.println("Not On The Menu");
+                    System.out.println("Invalid Crust Input");
                     return;
                 }
             }
@@ -320,7 +294,7 @@ public class Screen {
 
         while (running) {
             // Options for Meat
-            System.out.println("Select a meat for pizza");
+            System.out.println("\nSelect A Meat");
             System.out.println("1) Pepperoni");
             System.out.println("2) Sausage");
             System.out.println("3) Ham");
@@ -328,15 +302,16 @@ public class Screen {
             System.out.println("5) Chicken");
             System.out.println("6) Meatball");
             System.out.println("7) No Meat");
-            String option = input.nextLine();
+            System.out.print("Enter Meat Option: ");
+            String option = input.nextLine().trim();
 
             switch (option){
                 case "1" -> {
                     meat = "Pepperoni";
                     setMeats(new String[]{meat});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -351,9 +326,9 @@ public class Screen {
                 case "2" -> {
                     meat = "Sausage";
                     setMeats(new String[]{meat});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -368,9 +343,9 @@ public class Screen {
                 case "3" -> {
                     meat = "Ham";
                     setMeats(new String[]{meat});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -385,9 +360,9 @@ public class Screen {
                 case "4" -> {
                     meat = "Bacon";
                     setMeats(new String[]{meat});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -402,9 +377,9 @@ public class Screen {
                 case "5" -> {
                     meat = "Chicken";
                     setMeats(new String[]{meat});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -419,9 +394,9 @@ public class Screen {
                 case "6" -> {
                     meat = "Meatball";
                     setMeats(new String[]{meat});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -434,7 +409,7 @@ public class Screen {
                     running = false;
                 }
                 default -> {
-                    System.out.println("Not On The Menu");
+                    System.out.println("Invalid Meat Input");
                     return;
                 }
             }
@@ -454,21 +429,22 @@ public class Screen {
 
         while (running) {
             // Options for Cheese
-            System.out.println("Select a cheese");
+            System.out.println("\nSelect A Cheese");
             System.out.println("1) Mozzarella");
             System.out.println("2) Parmesan");
             System.out.println("3) Ricotta");
             System.out.println("4) Goat Cheese");
             System.out.println("5) Feta");
-            String option = input.nextLine();
+            System.out.print("Enter Cheese Option: ");
+            String option = input.nextLine().trim();
 
             switch (option){
                 case "1" -> {
                     cheese = "Mozzarella";
                     setCheeses(new String[]{cheese});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -483,9 +459,9 @@ public class Screen {
                 case "2" -> {
                     cheese = "Parmesan";
                     setCheeses(new String[]{cheese});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -500,9 +476,9 @@ public class Screen {
                 case "3" -> {
                     cheese = "Ricotta";
                     setCheeses(new String[]{cheese});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -517,9 +493,9 @@ public class Screen {
                 case "4" -> {
                     cheese = "Goat Cheese";
                     setCheeses(new String[]{cheese});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -534,9 +510,9 @@ public class Screen {
                 case "5" -> {
                     cheese = "Feta";
                     setCheeses(new String[]{cheese});
-                    System.out.print("Do you want extra?(Y/N)");
+                    System.out.print("Do you want extra?(Y/N): ");
 
-                    option = input.nextLine();
+                    option = input.nextLine().trim();
 
                     if (option.equalsIgnoreCase("Y")) {
                         extra = true;
@@ -549,7 +525,7 @@ public class Screen {
                     running = false;
                 }
                 default -> {
-                    System.out.println("Not On The Menu");
+                    System.out.println("Invalid Cheese Input");
                     return;
                 }
             }
@@ -570,7 +546,7 @@ public class Screen {
 
         while (running) {
             // Options for regular topping
-            System.out.println("Select a regularTopping");
+            System.out.println("\nSelect a Regular Topping");
             System.out.println("1) Onions");
             System.out.println("2) Mushrooms");
             System.out.println("3) Bell Peppers");
@@ -580,7 +556,8 @@ public class Screen {
             System.out.println("7) Basil");
             System.out.println("8) Pineapple");
             System.out.println("9) Anchovies");
-            String option = input.nextLine();
+            System.out.print("Enter Topping Option: ");
+            String option = input.nextLine().trim();
 
             switch (option){
                 case "1" -> {
@@ -629,7 +606,7 @@ public class Screen {
                     running = false;
                 }
                 default -> {
-                    System.out.println("Not On The Menu");
+                    System.out.println("Invalid Topping Input");
                     return;
                 }
             }
@@ -648,14 +625,15 @@ public class Screen {
 
         while (running) {
             // Options for sauce
-            System.out.println("Select a sauce");
+            System.out.println("\nSelect A Sauce");
             System.out.println("1) Marinara");
             System.out.println("2) Alfredo");
             System.out.println("3) Pesto");
             System.out.println("4) BBQ");
             System.out.println("5) Buffalo");
             System.out.println("6) Olive Oil");
-            String option = input.nextLine();
+            System.out.print("Enter Sauce Option: ");
+            String option = input.nextLine().trim();
 
             switch (option){
                 case "1" -> {
@@ -689,7 +667,7 @@ public class Screen {
                     running = false;
                 }
                 default -> {
-                    System.out.println("Not On The Menu");
+                    System.out.println("Invalid Sauce Input");
                     return;
                 }
             }
@@ -703,10 +681,10 @@ public class Screen {
         // Prompt if pizza's crust is stuffed
         boolean stuffedCrust = false;
 
-        System.out.println("Would you like to add stuffed crust?(Y/N)");
+        System.out.print("\nWould you like to add stuffed crust?(Y/N): ");
 
         // if statement for input
-        String option = input.nextLine();
+        String option = input.nextLine().trim();
 
         if (option.equalsIgnoreCase("Y")) {
             stuffedCrust = true;
@@ -735,22 +713,24 @@ public class Screen {
 
         while (running) {
             // Options for flavors
-            System.out.println("Select a drink flavor");
+            System.out.println("Select A Drink Flavor");
             System.out.println("1) Cola");
             System.out.println("2) Lemonade");
             System.out.println("3) Iced Tea");
             System.out.println("4) Water");
-            String option = input.nextLine();
+            System.out.print("Enter Option: ");
+            String option = input.nextLine().trim();
 
             switch (option){
                 case "1" -> {
                     drinkFlavor = "Cola";
                     setDrinkFlavors(new String[]{drinkFlavor});
-                    System.out.println("Pick a cup size");
+                    System.out.println("\nPick A Cup Size");
                     System.out.println("1) Small");
                     System.out.println("2) Medium");
                     System.out.println("3) Large");
-                    option = input.nextLine();
+                    System.out.print("Enter Size Option: ");
+                    option = input.nextLine().trim();
                     switch (option) {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
@@ -765,10 +745,12 @@ public class Screen {
                 case "2" -> {
                     drinkFlavor = "Lemonade";
                     setDrinkFlavors(new String[]{drinkFlavor});
+                    System.out.println("\nPick A Cup Size");
                     System.out.println("1) Small");
                     System.out.println("2) Medium");
                     System.out.println("3) Large");
-                    option = input.nextLine();
+                    System.out.print("Enter Size Option: ");
+                    option = input.nextLine().trim();
                     switch (option) {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
@@ -783,10 +765,12 @@ public class Screen {
                 case "3" -> {
                     drinkFlavor = "Iced Tea";
                     setDrinkFlavors(new String[]{drinkFlavor});
+                    System.out.println("\nPick A Cup Size");
                     System.out.println("1) Small");
                     System.out.println("2) Medium");
                     System.out.println("3) Large");
-                    option = input.nextLine();
+                    System.out.print("Enter Size Option: ");
+                    option = input.nextLine().trim();
                     switch (option) {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
@@ -801,10 +785,12 @@ public class Screen {
                 case "4" -> {
                     drinkFlavor = "Water";
                     setDrinkFlavors(new String[]{drinkFlavor});
+                    System.out.println("\nPick A Cup Size");
                     System.out.println("1) Small");
                     System.out.println("2) Medium");
                     System.out.println("3) Large");
-                    option = input.nextLine();
+                    System.out.print("Enter Size Option: ");
+                    option = input.nextLine().trim();
                     switch (option) {
                         case "1" -> drinkSize = "Small";
                         case "2" -> drinkSize = "Medium";
@@ -818,7 +804,7 @@ public class Screen {
                 }
 
                 default -> {
-                    System.out.println("Not On The Menu");
+                    System.out.println("Invalid Drink Input");
                     return;
                 }
             }
@@ -839,11 +825,16 @@ public class Screen {
             System.out.println(" Please choose a item");
             return;
         }
-        // if pizza is empty prompt to choose drink or garlic knot to proceed
+
+        // display order then total
         displayOrder(order);
+        System.out.println("------------");
 
+        // display the total of order
         System.out.println("\nTotal: $" + order.getTotal().setScale(2));
+        System.out.println("------------");
 
+        // create a receipt and add to folder
         Receipt receipt = new Receipt();
         receipt.createFile(order);
     }

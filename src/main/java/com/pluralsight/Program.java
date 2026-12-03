@@ -10,9 +10,5 @@ public class Program {
         Screen screen = new Screen(order);
         screen.displayHomeScreen();
 
-        // Order Screen
-        // Custom Screen
-        // Checkout Screen
-
     }
 }

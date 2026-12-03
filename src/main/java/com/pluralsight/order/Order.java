@@ -1,9 +1,5 @@
 package com.pluralsight.order;
 
-import com.pluralsight.custom.Meat;
-import com.pluralsight.custom.Topping;
-import com.pluralsight.product.Pizza;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,19 +8,13 @@ public class Order {
     private List<Product> products;
 
     // Constructor
-
     public Order() {
         this.products = new ArrayList<>();
     }
 
     // Methods
-
     public List<Product> getProducts() {
         return products;
-    }
-
-    public void setProducts(List<Product> products) {
-        this.products = products;
     }
 
     public void addProduct(Product product){

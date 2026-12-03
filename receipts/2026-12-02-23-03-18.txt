@@ -1,0 +1,24 @@
+Pizza
+--------
+Size: Medium 12
+Crust: Thin
+Stuffed Crust: (Yes)
+Ham (Extra)
+Price: $3.00
+Mozzarella (Extra)
+Price: $2.10
+Onions
+Price: $0.00
+Alfredo
+Price: $0.00
+Price: $17.10
+Drink
+--------
+Size: Small
+Flavor: Cola
+Price: $2.00
+Garlic Knot
+--------
+Price: $1.50
+
+Total: $20.60

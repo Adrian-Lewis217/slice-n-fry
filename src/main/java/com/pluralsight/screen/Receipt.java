@@ -17,22 +17,15 @@ public class Receipt {
     private final LocalDateTime fileName = LocalDateTime.now();
 
     // Constructor
-
     public Receipt() {
     }
 
-
     // Methods
-
-
-    public LocalDateTime getFileName() {
-        return fileName;
-    }
-
     public void createFile(Order order){
+        // change the format so the date and time can be used as a name
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd-HH-mm-ss");
-
         String formattedFileName = fileName.format(dateTimeFormatter);
+
         // add a path to a folder
         String filePath = "receipts/" + formattedFileName + ".txt";
 
@@ -44,12 +37,15 @@ public class Receipt {
 
             // write the text to the file
             bw.write(receiptText);
+
+            bw.close();
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
 
     public String createReceipt(Order order){
+        // use StringBuilder to save order to a file
         StringBuilder receipt = new StringBuilder();
 
         for (Product product : order.getProducts()) {
