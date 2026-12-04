@@ -15,14 +15,14 @@ A console app that lets the customer build their own order.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
 This is an application for a pizza store that stores the orders to a receipts folder. 
 The customer will build their specific order and the app will send a receipt named by the date and time the order was created.
-This will help the store keep up with old and new order to keep the workflow steady.
+This will help the store keep up with old and new orders to help keep the workflow steady.
 ## Class Diagram
 
 <!-- OPTIONAL. Only when the project asks for one (Capstone 2 onward). Export the diagram as a PNG into the
      images folder and keep the line below. If your project has no class diagram, delete this whole section,
      heading included. -->
 
-![pizza-class-diagram.png](images/pizza-class-diagram.png)am.png)
+![pizza-class-diagram.png](images/pizza-class-diagram.png)
 
 ## Features
 
@@ -74,7 +74,7 @@ This will help the store keep up with old and new order to keep the workflow ste
      - `inventory.csv` sits at the project root, next to `pom.xml`. The program reads it at start.
      - `logs.txt` is created by the program at the project root on the first run. -->
 
-- The program need a receipt folder to store the receipts made it the code
+- The program need a receipts folder to store the dateTime.txt made in the program
 
 ## Technologies Used
 
@@ -129,13 +129,13 @@ for (Product product : order.getProducts()) {
                         receipt.append("Price: $").append(topping.getPrice(pizza.getSize()).setScale(2)).append("\n");
                     }
 ```
-This code build the receipt in the file so it can be added to the folder. I chose to use a StringBuilder because I want to practice more with it, and better my understanding of when it would be used when coding.
+This code build the receipt into a file so it can be added to the folder. I chose to use a StringBuilder because I wanted to practice more with it, and better my understanding of when it would be used when coding.
 ## Future Work
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
-- create images for each of my screens
-- used the stream() to make my code look cleaner
+- create images and add color for each of my screens
+- use streams to make my code look cleaner
 - use unit testing for my methods
 
 ## Resources
