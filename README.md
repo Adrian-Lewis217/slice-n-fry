@@ -99,8 +99,9 @@ This will help the store keep up with old and new order to keep the workflow ste
 
 ![Main menu](images/menu.png)![homescreen.png](images/homescreen.png)
 
-![One feature in action]![checkout-1.png](images/checkout-1.png)
-![One feature in action]![checkout-2.png](images/checkout-2.png)
+![One feature in action](images/menu.png)![checkout-1.png](images/checkout-1.png)
+
+![One feature in action](images/menu.png)![checkout-2.png](images/checkout-2.png)
 
 ## A piece of code I am proud of
 
@@ -155,4 +156,3 @@ This code build the receipt in the file so it can be added to the folder. I chos
 <!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
 
 - Thank you to Raymond for the many resources he created to help with this project
-- Thank you to ... for ...
