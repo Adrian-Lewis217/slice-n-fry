@@ -22,7 +22,7 @@ This will help the store keep up with old and new order to keep the workflow ste
      images folder and keep the line below. If your project has no class diagram, delete this whole section,
      heading included. -->
 
-![pizza-class-diagram.png](images/pizza-class-diagram.png)
+![pizza-class-diagram.png](images/pizza-class-diagram.png)am.png)
 
 ## Features
 
@@ -47,7 +47,7 @@ This will help the store keep up with old and new order to keep the workflow ste
 - As a customer, I want to have an order without pizza, so that I can only order a drink and/or garlic knot
 - As a customer, I want to add any amount of items to my order, so that I can share with others
 - As a customer, I want to add a drink or garlic knot to my order, so that I can fully enjoy my order
-- As a customer, I want to be told if I doing something worry, so that I have a easier time ordering from the app
+- As a customer, I want to be told if I'm doing something worry, so that I have a easier time ordering from the app
 - As a customer, I want to view my orders before checking out, so that I can confirm my order before paying
 
 ## Setup
