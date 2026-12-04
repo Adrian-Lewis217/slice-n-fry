@@ -1,0 +1,24 @@
+Pizza
+--------
+Size: Large 16
+Crust: Regular
+Stuffed Crust: (Yes)
+Pepperoni (Extra)
+Price: $4.50
+Mozzarella
+Price: $2.25
+Onions
+Price: $0.00
+Marinara
+Price: $0.00
+Price: $23.25
+Drink
+--------
+Size: Large
+Flavor: Cola
+Price: $3.00
+Garlic Knot
+--------
+Price: $1.50
+
+Total: $27.75

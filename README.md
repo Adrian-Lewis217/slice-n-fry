@@ -22,7 +22,7 @@ This will help the store keep up with old and new order to keep the workflow ste
      images folder and keep the line below. If your project has no class diagram, delete this whole section,
      heading included. -->
 
-![Class Diagram](images/class-diagram.png)
+![pizza-class-diagram.png](images/pizza-class-diagram.png)
 
 ## Features
 
@@ -97,9 +97,10 @@ This will help the store keep up with old and new order to keep the workflow ste
      Optional GIF: LICEcap (free, Windows and Mac, <https://www.cockos.com/licecap/>) records a region of the
      screen straight to a .gif. Keep it under 10 seconds and under 10 MB, save it into `images`. -->
 
-![Main menu](images/menu.png)
+![Main menu](images/menu.png)![homescreen.png](images/homescreen.png)
 
-![One feature in action](images/feature.png)
+![One feature in action]![checkout-1.png](images/checkout-1.png)
+![One feature in action]![checkout-2.png](images/checkout-2.png)
 
 ## A piece of code I am proud of
 
